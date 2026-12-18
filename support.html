@@ -3,14 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Support - もちこ</title>
+  <script>
+    // 端末の言語が日本語でなければ、その言語のページへ移る(URL に lang= がある時は移らない)
+    (function () {
+      if (/[?&]lang=/.test(location.search)) return;
+      var l = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+      if (!l || /^ja(-|$)/.test(l)) return;
+      var s = /^ko(-|$)/.test(l) ? 'ko' : /^zh(-|$)/.test(l) ? 'zh-Hant' : 'en';
+      location.replace('support-' + s + '.html' + location.hash);
+    })();
+  </script>
+  <title>サポート - もちこ</title>
   <style>
     body { font-family: -apple-system, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 24px; color: #333; line-height: 1.7; }
     h1 { font-size: 24px; }
     h2 { font-size: 18px; margin-top: 32px; }
+    .lang { font-size: 14px; color: #666; }
   </style>
 </head>
 <body>
+  <p class="lang">日本語 ・ <a href="support-en.html">English</a> ・ <a href="support-ko.html">한국어</a> ・ <a href="support-zh-Hant.html">繁體中文</a></p>
   <h1>もちこ サポート</h1>
 
   <h2>よくある質問</h2>
